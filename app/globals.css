@@ -1,26 +1,220 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * "Editor's desk": cool paper, navy ink, one highlighter-yellow marker.
+ * The marker is reserved for "where you are" (active tab) and keyboard focus.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #edf0f3; /* paper */
+  --foreground: #18233a; /* ink */
+  --card: #ffffff;
+  --card-foreground: #18233a;
+  --popover: #ffffff;
+  --popover-foreground: #18233a;
+  --primary: #18233a;
+  --primary-foreground: #ffffff;
+  --secondary: #e2e7ed;
+  --secondary-foreground: #18233a;
+  --muted: #e2e7ed;
+  --muted-foreground: #5b6478;
+  --accent: #e2e7ed;
+  --accent-foreground: #18233a;
+  --destructive: #c2362b;
+  --destructive-foreground: #ffffff;
+  --border: #d3d9e1;
+  --input: #c3cad4;
+  --ring: #f5d547;
+  --marker: #f5d547;
+  --marker-foreground: #18233a;
+  --chart-1: oklch(0.81 0.1 252);
+  --chart-2: oklch(0.62 0.19 260);
+  --chart-3: oklch(0.55 0.22 263);
+  --chart-4: oklch(0.49 0.22 264);
+  --chart-5: oklch(0.42 0.18 266);
+  --sidebar: #ffffff;
+  --sidebar-foreground: #18233a;
+  --sidebar-primary: #18233a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e2e7ed;
+  --sidebar-accent-foreground: #18233a;
+  --sidebar-border: #d3d9e1;
+  --sidebar-ring: #f5d547;
+  --radius: 0.5rem;
+  /* Surfaces are separated by hairlines, not shadows; overlays get one soft ink-tinted lift. */
+  --shadow-2xs: none;
+  --shadow-xs: none;
+  --shadow-sm: 0 1px 2px 0 rgb(24 35 58 / 0.06);
+  --shadow: 0 1px 2px 0 rgb(24 35 58 / 0.06);
+  --shadow-md: 0 4px 12px -2px rgb(24 35 58 / 0.1);
+  --shadow-lg: 0 12px 32px -8px rgb(24 35 58 / 0.18);
+  --shadow-xl: 0 12px 32px -8px rgb(24 35 58 / 0.18);
+  --shadow-2xl: 0 24px 48px -12px rgb(24 35 58 / 0.25);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: #121a2b;
+  --foreground: #e7ebf2;
+  --card: #1a2438;
+  --card-foreground: #e7ebf2;
+  --popover: #1f2a40;
+  --popover-foreground: #e7ebf2;
+  --primary: #e7ebf2;
+  --primary-foreground: #121a2b;
+  --secondary: #243049;
+  --secondary-foreground: #e7ebf2;
+  --muted: #243049;
+  --muted-foreground: #9aa4b8;
+  --accent: #243049;
+  --accent-foreground: #e7ebf2;
+  --destructive: #f07a6e;
+  --destructive-foreground: #121a2b;
+  --border: #2c3852;
+  --input: #3a4764;
+  --ring: #f5d547;
+  --marker: #f5d547;
+  --marker-foreground: #121a2b;
+  --sidebar: #1a2438;
+  --sidebar-foreground: #e7ebf2;
+  --sidebar-primary: #e7ebf2;
+  --sidebar-primary-foreground: #121a2b;
+  --sidebar-accent: #243049;
+  --sidebar-accent-foreground: #e7ebf2;
+  --sidebar-border: #2c3852;
+  --sidebar-ring: #f5d547;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 12px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 12px 32px -8px rgb(0 0 0 / 0.5);
+  --shadow-xl: 0 12px 32px -8px rgb(0 0 0 / 0.5);
+  --shadow-2xl: 0 24px 48px -12px rgb(0 0 0 / 0.6);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-marker: var(--marker);
+  --color-marker-foreground: var(--marker-foreground);
+
+  /* Set by next/font in app/layout.tsx. */
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-hanken), ui-sans-serif, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background font-sans text-foreground;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--marker);
+    color: var(--marker-foreground);
+  }
+
+  /*
+   * One focus treatment everywhere: an ink outline (always >= 3:1 against
+   * paper/surface) with the marker as a halo. Overrides component-level
+   * outline-none / faint rings, hence !important.
+   */
+  :focus-visible {
+    outline: 2px solid var(--foreground) !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 5px var(--marker) !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* The active tab's highlighter stroke draws in from the left. */
+@keyframes marker-draw {
+  from {
+    transform: scaleX(0) rotate(-1deg);
+  }
+  to {
+    transform: scaleX(1) rotate(-1deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
